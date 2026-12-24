@@ -8,7 +8,7 @@ on:
 jobs:
   algorithm-package:
     name: Algorithm Package (swift test)
-    runs-on: xcode-27
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     if: github.repository_owner == 'nightscout'
     timeout-minutes: 20
 
@@ -71,7 +71,7 @@ jobs:
   # Parses the sources rather than compiling them, so Linux, no Xcode and no submodules.
   harmonize:
     name: Run Harmonize Rules
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     container: swift:6.1.2-noble
     if: github.repository_owner == 'nightscout'
     # In a container the runner's default shell is sh, whose pipefail is an "Illegal option" (exit 2).
@@ -140,7 +140,7 @@ jobs:
 
   test:
     name: Run Unit Tests
-    runs-on: xcode-27
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     if: github.repository_owner == 'nightscout'
 
     env:
